@@ -142,6 +142,17 @@ async function runTests() {
     throw new Error("Participant status update failed");
   }
 
+  // 10. Clean up temporary test participant
+  console.log("\n[10] Cleaning up temporary test participant...");
+  const delRes = await fetch(`${BASE_URL}/api/admin/participants/${regData.participant.id}`, {
+    method: "DELETE",
+    headers: { Cookie: sessionCookie },
+  });
+  console.log("Delete status:", delRes.status);
+  if (delRes.status !== 200) {
+    throw new Error("Cleanup delete failed");
+  }
+
   console.log("\n=========================================");
   console.log(">>> ALL END-TO-END TESTS PASSED 100%! <<<");
   console.log("=========================================\n");

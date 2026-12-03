@@ -25,10 +25,10 @@ export async function GET(req: NextRequest) {
 
     if (search) {
       where.OR = [
-        { fullName: { contains: search } },
-        { email: { contains: search } },
-        { stagiaireClass: { contains: search } },
-        { ticketNumber: { contains: search } },
+        { fullName: { contains: search, mode: "insensitive" } },
+        { email: { contains: search, mode: "insensitive" } },
+        { stagiaireClass: { contains: search, mode: "insensitive" } },
+        { ticketNumber: { contains: search, mode: "insensitive" } },
       ];
     }
 
