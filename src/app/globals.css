@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg-primary: #040b18;
+    --bg-surface: #071326;
+    --bg-card: #09182e;
+    --bg-card-hover: #0d213f;
+    --border-subtle: rgba(0, 140, 255, 0.22);
+    --border-focus: #0088ff;
+    --primary: #007bff;
+    --primary-glow: #00a3ff;
+    --text-white: #ffffff;
+    --text-muted: #9ab0c7;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #040b18;
+    color: #ffffff;
+    font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #040b18;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #132a4a;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #0088ff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Poster-inspired glowing cards & panels */
+.poster-glass-card {
+  background: linear-gradient(145deg, rgba(11, 27, 52, 0.82) 0%, rgba(5, 13, 28, 0.92) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 140, 255, 0.28);
+  box-shadow: 0 12px 38px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poster-glass-card:hover {
+  border-color: rgba(0, 163, 255, 0.6);
+  box-shadow: 0 16px 45px -10px rgba(0, 123, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.board-card {
+  background: #071326;
+  border: 1px solid rgba(0, 140, 255, 0.22);
+  border-radius: 1.25rem;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.board-card:hover {
+  border-color: rgba(0, 163, 255, 0.45);
+  box-shadow: 0 10px 30px -10px rgba(0, 123, 255, 0.2);
+}
+
+.board-panel {
+  background: rgba(7, 19, 38, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 140, 255, 0.25);
+  border-radius: 1.5rem;
+}
+
+/* BoardUI Composite Typography Utilities */
+.text-title-1 {
+  font-size: 2rem;
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.text-title-2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.text-title-3 {
+  font-size: 1.125rem;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.text-body-reg {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #9ab0c7;
+}
+
+.text-caption-meta {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+/* Poster Diagonal Beam Accents */
+.bg-poster-hero {
+  background:
+    radial-gradient(ellipse 65% 55% at 72% 38%, rgba(0, 115, 255, 0.22) 0%, rgba(4, 11, 24, 0) 70%),
+    radial-gradient(ellipse 50% 45% at 22% 55%, rgba(0, 102, 255, 0.16) 0%, rgba(4, 11, 24, 0) 65%),
+    #040b18;
+}
+
+.glow-cta-pill {
+  background: linear-gradient(90deg, #0066ff 0%, #0099ff 55%, #00b2ff 100%);
+  box-shadow: 0 0 28px rgba(0, 140, 255, 0.6), 0 0 60px rgba(0, 110, 255, 0.25);
+}
+
+.glow-cta-pill:hover {
+  box-shadow: 0 0 36px rgba(0, 163, 255, 0.8), 0 0 75px rgba(0, 123, 255, 0.35);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-card {
+    border: 2px solid #000 !important;
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+  }
 }

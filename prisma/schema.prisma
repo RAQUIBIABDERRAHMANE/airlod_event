@@ -1,0 +1,50 @@
+// Prisma Schema for OFPPT Youth Entrepreneurship Conference Registration Platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Participant {
+  id             String   @id @default(cuid())
+  ticketNumber   String   @unique @map("ticket_number")
+  fullName       String   @map("full_name")
+  email          String   @unique
+  stagiaireClass String   @map("stagiaire_class")
+  status         String   @default("CONFIRMED") // CONFIRMED, PENDING, ATTENDED, CANCELLED
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("participants")
+}
+
+model AdminUser {
+  id                 String   @id @default(cuid())
+  email              String   @unique
+  name               String   @default("Administrateur OFPPT")
+  passwordHash       String   @map("password_hash")
+  mustChangePassword Boolean  @default(true) @map("must_change_password")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  @@map("admin_users")
+}
+
+model EventSetting {
+  id                 String   @id @default("default")
+  title              String   @default("L'ENTREPRENEURIAT DES JEUNES")
+  subtitle           String   @default("Innover • Entreprendre • Réussir")
+  eventDate          String   @default("Vendredi 4 Novembre") @map("event_date")
+  eventTime          String   @default("09h00") @map("event_time")
+  location           String   @default("Salle de Conférence – OFPPT")
+  maxCapacity        Int      @default(250) @map("max_capacity")
+  isRegistrationOpen Boolean  @default(true) @map("is_registration_open")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  @@map("event_settings")
+}
